@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+ * Puente Salud design tokens.
+ * Contrast (WCAG 2.x): teal on cream 7.1:1 · white on teal 7.8:1 ·
+ * charcoal on cream 12.1:1 · charcoal on sage 6.5:1 · muted-ink on cream 5.4:1.
+ * Sage is used for surfaces and accents only, never for body text.
+ */
+@theme {
+  --color-teal: #245b55;
+  --color-teal-dark: #1c4843;
+  --color-teal-50: #e8efed;
+  --color-sage: #a8bba8;
+  --color-sage-light: #dde6dc;
+  --color-sage-50: #eef2ec;
+  --color-cream: #f7f5ef;
+  --color-muted: #66736d;
+  --color-muted-ink: #5b6762;
+  --color-charcoal: #26332f;
+  --color-warn: #8a4b0f;
+  --color-warn-50: #fbf1e4;
+
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(38 51 47 / 0.06), 0 4px 16px rgb(38 51 47 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(38 51 47 / 0.08), 0 10px 28px rgb(38 51 47 / 0.1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    @apply bg-cream font-sans text-charcoal antialiased;
+    font-size: 1.0625rem; /* 17px — readable base size */
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-charcoal;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  a {
+    @apply text-teal underline-offset-4;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-sage-light);
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-semibold no-underline transition-colors duration-200;
+}
+@utility btn-primary {
+  @apply btn bg-teal text-white hover:bg-teal-dark;
+}
+@utility btn-secondary {
+  @apply btn border-2 border-teal bg-transparent text-teal hover:bg-teal-50;
+}
+@utility btn-ghost {
+  @apply btn px-3 text-teal hover:bg-teal-50;
+}
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-sage-light bg-white shadow-[var(--shadow-card)];
+}
+@utility card-interactive {
+  @apply card transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)];
+}
+@utility eyebrow {
+  @apply text-sm font-semibold tracking-wider text-teal uppercase;
+}
+.prose-ps p {
+  @apply mb-4 max-w-[68ch];
+}
+.prose-ps ul {
+  @apply mb-4 max-w-[68ch] list-disc space-y-2 pl-6;
+}
+@utility input {
+  @apply min-h-11 w-full rounded-xl border-2 border-sage bg-white px-4 py-2 text-base text-charcoal placeholder:text-muted-ink focus:border-teal focus:outline-none;
+}
+@utility chip {
+  @apply inline-flex min-h-10 items-center rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition-colors;
+}
+@utility chip-off {
+  @apply chip border-sage bg-white text-charcoal hover:border-teal;
+}
+@utility chip-on {
+  @apply chip border-teal bg-teal text-white;
+}
+
+/* Printable guides ("Download or print this guide") */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+  .print-url::after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    word-break: break-all;
+  }
+  .card {
+    box-shadow: none;
+    border-color: #999;
+  }
+}
